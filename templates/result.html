@@ -1,120 +1,137 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Result - Plant Disease Detection</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-            background-color: #f0f2f5;
-        }
-        .result-container {
-            background: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #eee;
-        }
-        .nav-btn {
-            padding: 8px 16px;
-            background-color: #4CAF50;
-            color: white;
-            text-decoration: none;
-            border-radius: 4px;
-            margin-left: 1rem;
-            transition: background-color 0.3s;
-        }
-        .nav-btn:hover {
-            background-color: #45a049;
-        }
-        .nav-btn.logout {
-            background-color: #dc3545;
-        }
-        .nav-btn.logout:hover {
-            background-color: #c82333;
-        }
-        .result-item {
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            background-color: #f8f9fa;
-            border-radius: 4px;
-        }
-        .result-label {
-            font-weight: bold;
-            color: #495057;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-        .result-value {
-            color: #212529;
-            font-size: 1.1em;
-        }
-        .probability-bar {
-            height: 20px;
-            background-color: #e9ecef;
-            border-radius: 4px;
-            margin-top: 5px;
-            position: relative;
-        }
-        .probability-fill {
-            height: 100%;
-            background-color: #4CAF50;
-            border-radius: 4px;
-            transition: width 0.3s ease;
-        }
-        .probability-text {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #000;
-            font-size: 0.9em;
-        }
-        .class-row {
-            margin-bottom: 1rem;
-        }
-        h2 {
-            margin: 0;
-            color: #333;
-        }
-    </style>
-</head>
-<body>
-    <div class="result-container">
-        <div class="header">
-            <h2>Analysis Result</h2>
-            <div>
-                <a href="{{ url_for('upload') }}" class="nav-btn">New Upload</a>
-                <a href="{{ url_for('logout') }}" class="nav-btn logout">Logout</a>
-            </div>
-        </div>
+{% extends "base.html" %}
+{% block title %}{{ entry.name }} · Plant Doctor{% endblock %}
+{% set healthy = entry.conditions is none %}
+{% block content %}
 
-        <div class="result-item">
-            <span class="result-label">Original File:</span>
-            <span class="result-value">{{ original_path }}</span>
-        </div>
+<section class="verdict">
+  <img src="{{ image_url }}" alt="Your leaf photo">
+  <div>
+    <div class="crop">{{ entry.crop }}</div>
+    <h1>{{ entry.name }}</h1>
+    {% if healthy %}
+      <span class="badge healthy">No disease found</span>
+    {% else %}
+      <span class="badge disease">Disease detected</span>
+      <p class="pathogen" style="margin-top:10px">{{ entry.pathogen }}</p>
+    {% endif %}
+    <p class="symptoms">{{ entry.symptoms }}</p>
 
-        <div class="result-item">
-            <span class="result-label">Disease Classification Results:</span>
-            {% for class_name, probability in probabilities.items() %}
-            <div class="class-row">
-                <div>{{ class_name }}</div>
-                <div class="probability-bar">
-                    <div class="probability-fill" ></div>
-                    <span class="probability-text">{{ probability }}%</span>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
+    <div class="confidence">
+      <div class="row"><span>Model confidence</span><span>{{ (confidence * 100) | round(1) }}%</span></div>
+      <div class="bar"><div class="fill" style="width: {{ (confidence * 100) | round(1) }}%"></div></div>
+      {% if alternatives and alternatives[0][1] > 0.05 %}
+        <p class="alternatives">Also possible:
+          {% for label, p in alternatives if p > 0.05 %}{{ label }} ({{ (p * 100) | round(0) | int }}%){% if not loop.last %}, {% endif %}{% endfor %}
+        </p>
+      {% endif %}
+      {% if confidence < 0.6 %}
+        <p class="alternatives">Confidence is low. Try a sharper photo of a single leaf in daylight.</p>
+      {% endif %}
     </div>
-</body>
-</html>
+  </div>
+</section>
+
+<section class="block">
+  <div class="block-head">
+    <h2>{% if healthy %}Keeping it healthy{% else %}Treatment plan{% endif %}</h2>
+    <p>{% if plan.generated_by == 'claude' %}Written by Claude from {{ plan.sources | length }} knowledge-base passages{% else %}Built from {{ plan.sources | length }} knowledge-base passages{% endif %}</p>
+  </div>
+
+  <p class="summary">{{ plan.summary }}</p>
+  {% if plan.local_note %}<div class="local-note">{{ plan.local_note }}</div>{% endif %}
+
+  <div class="plan-grid">
+    {% if plan.urgent %}
+    <div class="plan-card now">
+      <h3>{% if healthy %}Routine care{% else %}Do this now{% endif %}</h3>
+      <ul>{% for s in plan.urgent %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if plan.organic %}
+    <div class="plan-card">
+      <h3>Organic options</h3>
+      <ul>{% for s in plan.organic %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if plan.chemical %}
+    <div class="plan-card">
+      <h3>Chemical options</h3>
+      <ul>{% for s in plan.chemical %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if plan.prevention %}
+    <div class="plan-card">
+      <h3>Prevent it next season</h3>
+      <ul>{% for s in plan.prevention %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+
+  <details class="sources">
+    <summary>Passages this plan is based on</summary>
+    <ol>
+      {% for p in plan.sources %}<li><b>{{ p.title }}, {{ p.section | lower }}:</b> {{ p.text }}</li>{% endfor %}
+    </ol>
+  </details>
+  <p class="muted" style="margin-top:14px;font-size:.9rem">Always follow the product label and local regulations for any fungicide or pesticide.</p>
+</section>
+
+<section class="block">
+  {% if location %}
+    <div class="block-head">
+      <h2>Diseases to watch near {{ location.place or location.region or 'you' }}</h2>
+      <div class="legend">
+        <span><i style="background:var(--leaf-soft)"></i>Low</span>
+        <span><i style="background:var(--chlorosis)"></i>Moderate</span>
+        <span><i style="background:var(--necrosis)"></i>High</span>
+      </div>
+    </div>
+
+    {% if weather and risks %}
+      <p class="muted" style="margin-bottom:22px;max-width:70ch">Each square is one day of the 7-day forecast for {{ [location.region, location.country] | select | join(', ') }}, scored against the temperature, humidity and leaf wetness each disease needs to spread.</p>
+      <div class="week" role="table" aria-label="Seven-day disease risk">
+        <div class="corner-cell" role="columnheader"></div>
+        {% for d in weather.days %}
+          <div class="day-head" role="columnheader"><b>{{ d.weekday }}</b>{{ d.short }}</div>
+        {% endfor %}
+        <div class="corner-cell"></div>
+        {% for d in weather.days %}
+          <div class="wx-cell"><b>{{ d.tmax | round | int }}°</b>{{ d.tmin | round | int }}° {{ d.rain_mm | round(1) }} mm</div>
+        {% endfor %}
+
+        {% for r in risks %}
+          <div class="risk-name" role="rowheader">
+            <strong>{{ r.name }}</strong>
+            <span>{{ r.crop }}{% if r.same_crop %}, same crop as your leaf{% endif %}</span>
+            <div style="margin-top:6px"><span class="badge {{ r.level }}">{{ r.level | capitalize }} risk</span></div>
+          </div>
+          {% for d in r.days %}
+            <div class="cell {{ d.level }}" role="cell" title="{{ d.date }}: {{ d.level }} risk" aria-label="{{ d.date }}: {{ d.level }} risk"></div>
+          {% endfor %}
+          <p class="risk-reason">{{ r.reason }} {% if r.level != 'low' %}<b>Prevent:</b> {{ r.prevention }}{% endif %}</p>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">We couldn't reach the weather service, so there's no forecast for this diagnosis. Try again in a few minutes.</div>
+    {% endif %}
+
+    <h3 style="margin:34px 0 14px">Recent reports from your area</h3>
+    {% if news %}
+      <ul class="news">
+        {% for n in news %}
+          <li><a href="{{ n.link }}" target="_blank" rel="noopener noreferrer">{{ n.title }}</a><span>{{ n.source }}{% if n.date %}, {{ n.date }}{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty">No recent crop disease news found for {{ location.region or location.country }}.</div>
+    {% endif %}
+  {% else %}
+    <h2 style="margin-bottom:14px">Diseases to watch near you</h2>
+    <div class="empty">Share your location on the diagnosis page to see which diseases your local weather favours this week and recent reports from your area.
+      <div style="margin-top:14px"><a class="btn ghost" href="{{ url_for('diagnose') }}">Diagnose with location</a></div>
+    </div>
+  {% endif %}
+</section>
+
+<div class="back-row"><a class="btn" href="{{ url_for('diagnose') }}">Diagnose another leaf</a></div>
+{% endblock %}

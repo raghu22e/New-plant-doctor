@@ -1,147 +1,48 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Plant Disease Detection - Fun Learning!</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Comic Sans MS', cursive;
-            background: #e0f7fa;
-        }
-        
-        .hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/static/images/garden-bg.jpg');
-            background-size: cover;
-            height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        
-        .nav {
-            background: #4CAF50;
-            padding: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-        }
-        
-        .nav-logo {
-            color: white;
-            font-size: 1.5rem;
-            text-decoration: none;
-        }
-        
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-            margin-left: 1rem;
-            border-radius: 20px;
-            background: rgba(255,255,255,0.1);
-            transition: background 0.3s;
-        }
-        
-        .nav-links a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-        
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-        
-        .feature-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            text-align: center;
-            transition: transform 0.3s;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 2rem;
-            background: #4CAF50;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-size: 1.2rem;
-            transition: transform 0.3s;
-        }
-        
-        .cta-button:hover {
-            transform: scale(1.05);
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
-        }
-        
-        .floating {
-            animation: float 3s ease-in-out infinite;
-        }
-    </style>
-</head>
-<body>
-    <nav class="nav">
-        <a href="/" class="nav-logo">🌱 Plant Doctor</a>
-        <div class="nav-links">
-            <a href="{{ url_for('login') }}">Login</a>
-            <a href="{{ url_for('register') }}">Register</a>
-        </div>
-    </nav>
-
-    <div class="hero">
-        <div>
-            <h1 class="floating">Welcome to Plant Doctor! 🌿</h1>
-            <p>Learn about plant diseases in a fun way!</p>
-            <a href="{{ url_for('register') }}" class="cta-button">Start Learning!</a>
-        </div>
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Know what's wrong with your leaf, and what's coming next.</h1>
+    <p class="lede">Photograph a leaf to identify the disease, get a treatment plan, and see which diseases your local weather favours this week.</p>
+    <div class="hero-actions">
+      {% if session.username %}
+        <a class="btn" href="{{ url_for('diagnose') }}">Start a diagnosis</a>
+      {% else %}
+        <a class="btn" href="{{ url_for('register') }}">Create an account</a>
+        <a class="btn ghost" href="{{ url_for('login') }}">Sign in</a>
+      {% endif %}
     </div>
+  </div>
+  <div class="hero-leaf" aria-hidden="true">
+    <!-- A leaf moving from healthy to infected: the same colour scale used for risk in the app. -->
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="leafgrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#2e6b3b"/>
+          <stop offset=".55" stop-color="#4f8a45"/>
+          <stop offset=".8" stop-color="#d4a72c"/>
+          <stop offset="1" stop-color="#9c3f24"/>
+        </linearGradient>
+      </defs>
+      <path d="M60 345C50 175 165 55 350 50c5 185-110 300-290 295z" fill="url(#leafgrad)"/>
+      <path d="M60 345C140 250 220 170 320 85" stroke="#edf1e8" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g stroke="#edf1e8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8">
+        <path d="M120 280c-5-40 0-75 15-100"/><path d="M120 280c40 5 75 0 105-15"/>
+        <path d="M180 220c-3-40 5-70 20-95"/><path d="M180 220c40 2 75-5 100-22"/>
+        <path d="M240 160c0-30 8-55 20-75"/><path d="M240 160c30 0 55-8 75-20"/>
+      </g>
+      <circle cx="292" cy="112" r="11" fill="#5c2a17" opacity=".75"/>
+      <circle cx="318" cy="140" r="7" fill="#5c2a17" opacity=".65"/>
+      <circle cx="268" cy="92" r="6" fill="#5c2a17" opacity=".6"/>
+    </svg>
+  </div>
+</section>
 
-    <div class="container">
-        <div class="features">
-            <div class="feature-card">
-                <div class="feature-icon">🔍</div>
-                <h3>Detect Diseases</h3>
-                <p>Upload pictures of plant leaves and learn what's affecting them!</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">💊</div>
-                <h3>Get Treatment</h3>
-                <p>Learn how to help your plants get better!</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎓</div>
-                <h3>Learn More</h3>
-                <p>Discover how to keep your plants healthy!</p>
-            </div>
-        </div>
-    </div>
-</body>
-</html>
+<div class="steps">
+  <ol>
+    <li><div class="step-num">1</div><h3>Photograph one leaf</h3><p>A clear, close photo of a single leaf on a plain background works best.</p></li>
+    <li><div class="step-num">2</div><h3>Share your location</h3><p>We look up your local weather forecast and recent reports from your area.</p></li>
+    <li><div class="step-num">3</div><h3>Get your plan</h3><p>Treatment steps for what we found, plus the diseases to watch for this week.</p></li>
+  </ol>
+</div>
+{% endblock %}

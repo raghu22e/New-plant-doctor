@@ -1,0 +1,306 @@
+[
+  {
+    "id": "Apple___Apple_scab",
+    "crop": "Apple",
+    "name": "Apple scab",
+    "pathogen": "Venturia inaequalis (fungus)",
+    "symptoms": "Olive-green to brown velvety spots on leaves that later turn dark and scabby; leaves may curl and drop early. Fruit shows corky, cracked scabs.",
+    "spread": "Spores released from infected fallen leaves in spring and splashed by rain. Infection needs leaves to stay wet for 9+ hours at mild temperatures.",
+    "conditions": {"temp_min": 8, "temp_max": 24, "humidity_min": 80, "rain_mm": 1.0},
+    "season": ["spring", "early summer"],
+    "treatment": {
+      "cultural": ["Rake and destroy or shred fallen leaves in autumn to remove the overwintering source", "Prune the canopy open so leaves dry quickly after rain", "Water at the base, never over the foliage"],
+      "organic": ["Sulfur or lime-sulfur sprays from green tip through petal fall", "Copper sprays at green tip only (copper can russet fruit later)", "Apply 5% urea to fallen leaves in autumn to speed decomposition"],
+      "chemical": ["Captan or mancozeb as protectant sprays every 7-10 days in wet weather", "Myclobutanil or difenoconazole (curative within 48-72 h of an infection period)", "Rotate fungicide groups to avoid resistance"]
+    },
+    "prevention": "Plant scab-resistant varieties such as Liberty, Enterprise or Freedom. Start protectant sprays at bud break when rain is forecast."
+  },
+  {
+    "id": "Apple___Black_rot",
+    "crop": "Apple",
+    "name": "Apple black rot",
+    "pathogen": "Botryosphaeria obtusa (fungus)",
+    "symptoms": "Purple-bordered 'frog-eye' leaf spots with tan centres; sunken cankers on branches; fruit rot that starts at the blossom end and turns black and mummified.",
+    "spread": "Spores come from cankers, dead wood and mummified fruit, spread by rain during warm weather.",
+    "conditions": {"temp_min": 20, "temp_max": 32, "humidity_min": 75, "rain_mm": 2.0},
+    "season": ["late spring", "summer"],
+    "treatment": {
+      "cultural": ["Cut out cankers and dead branches 15 cm below visible damage during dry weather", "Remove all mummified fruit from the tree and the ground", "Disinfect pruning tools between cuts"],
+      "organic": ["Copper hydroxide at silver tip and again in dormant season", "Lime-sulfur during dormancy"],
+      "chemical": ["Captan from petal fall through summer cover sprays", "Thiophanate-methyl or strobilurin fungicides (trifloxystrobin, pyraclostrobin)"]
+    },
+    "prevention": "Keep trees vigorous with balanced fertiliser, avoid wounding bark, and remove nearby dead wood and brush piles."
+  },
+  {
+    "id": "Apple___Cedar_apple_rust",
+    "crop": "Apple",
+    "name": "Cedar apple rust",
+    "pathogen": "Gymnosporangium juniperi-virginianae (fungus)",
+    "symptoms": "Bright yellow-orange spots on upper leaf surfaces in late spring, later with small tube-like structures underneath. Severe cases cause early leaf drop.",
+    "spread": "Needs both apple and juniper/red cedar. Orange gelatinous galls on cedars release spores during warm spring rains that blow to apple trees up to several km away.",
+    "conditions": {"temp_min": 10, "temp_max": 25, "humidity_min": 85, "rain_mm": 2.0},
+    "season": ["spring"],
+    "treatment": {
+      "cultural": ["Remove junipers and red cedars within a few hundred metres where practical", "Cut galls off nearby cedars in late winter before they swell"],
+      "organic": ["Sulfur sprays from pink bud through 3 weeks after petal fall"],
+      "chemical": ["Myclobutanil, propiconazole or fenarimol from pink bud to second cover", "Mancozeb as a protectant in wet springs"]
+    },
+    "prevention": "Choose rust-resistant apple varieties (Redfree, William's Pride, Enterprise). Spray before forecast rain once cedar galls turn orange."
+  },
+  {
+    "id": "Apple___healthy",
+    "crop": "Apple",
+    "name": "Healthy apple leaf",
+    "pathogen": "None detected",
+    "symptoms": "Uniform green colour, no spots, lesions, curling or powdery growth.",
+    "spread": "Not applicable.",
+    "conditions": null,
+    "season": [],
+    "treatment": {
+      "cultural": ["Keep pruning for airflow each winter", "Water deeply at the base during dry spells", "Clear fallen leaves in autumn"],
+      "organic": ["Optional dormant oil spray in late winter against overwintering pests"],
+      "chemical": ["No treatment needed. Use protectant sprays only when the local risk forecast turns high"]
+    },
+    "prevention": "Inspect leaves weekly in spring, when scab and rust risk is highest."
+  },
+  {
+    "id": "Blueberry___healthy",
+    "crop": "Blueberry",
+    "name": "Healthy blueberry leaf",
+    "pathogen": "None detected",
+    "symptoms": "Even green colour without red spotting, blight or wilting.",
+    "spread": "Not applicable.",
+    "conditions": null,
+    "season": [],
+    "treatment": {
+      "cultural": ["Keep soil acidic (pH 4.5-5.5) and mulched with pine bark", "Prune out old canes in late winter"],
+      "organic": ["Compost or sulfur to maintain acidity"],
+      "chemical": ["No treatment needed"]
+    },
+    "prevention": "Watch for mummy berry and leaf spot during wet springs."
+  },
+  {
+    "id": "Cherry_(including_sour)___Powdery_mildew",
+    "crop": "Cherry",
+    "name": "Cherry powdery mildew",
+    "pathogen": "Podosphaera clandestina (fungus)",
+    "symptoms": "White, felt-like patches on young leaves, which curl upward and may become brittle. Fruit can show faint white growth.",
+    "spread": "Spreads by wind. Unlike most fungi it does not need rain: it thrives with warm days, cool nights and high humidity.",
+    "conditions": {"temp_min": 15, "temp_max": 30, "humidity_min": 60, "rain_mm": 0},
+    "season": ["late spring", "summer"],
+    "treatment": {
+      "cultural": ["Thin the canopy and remove root suckers, which are infected first", "Avoid excess nitrogen that drives soft new growth"],
+      "organic": ["Potassium bicarbonate sprays", "Sulfur sprays (not above 30 °C or within 2 weeks of an oil spray)", "Neem oil or horticultural oil"],
+      "chemical": ["Trifloxystrobin, myclobutanil or quinoxyfen from shuck split onward", "Rotate fungicide groups"]
+    },
+    "prevention": "Start sprays at first sign in spring; good airflow reduces the humidity it needs."
+  },
+  {
+    "id": "Cherry_(including_sour)___healthy",
+    "crop": "Cherry",
+    "name": "Healthy cherry leaf",
+    "pathogen": "None detected",
+    "symptoms": "Clean green leaves with no white coating, shot-holes or spots.",
+    "spread": "Not applicable.",
+    "conditions": null,
+    "season": [],
+    "treatment": {
+      "cultural": ["Prune in dry summer weather to avoid silver leaf and canker", "Keep spacing for airflow"],
+      "organic": ["Optional copper spray at leaf fall against bacterial canker"],
+      "chemical": ["No treatment needed"]
+    },
+    "prevention": "Check undersides of leaves during humid spells for early powdery mildew."
+  },
+  {
+    "id": "Tomato___Late_blight",
+    "crop": "Tomato",
+    "name": "Tomato late blight",
+    "pathogen": "Phytophthora infestans (oomycete)",
+    "symptoms": "Large, greasy, grey-green patches on leaves that turn brown quickly, with white fuzzy growth underneath in humid weather. Firm brown rot on fruit.",
+    "spread": "Airborne spores travel many km. Explodes during cool, wet weather; a field can collapse in days.",
+    "conditions": {"temp_min": 10, "temp_max": 25, "humidity_min": 90, "rain_mm": 2.0},
+    "season": ["summer", "monsoon", "autumn"],
+    "treatment": {
+      "cultural": ["Remove and bag infected plants immediately, do not compost", "Stake and prune for airflow, water at the base in the morning"],
+      "organic": ["Copper hydroxide or copper octanoate as a protectant before wet weather"],
+      "chemical": ["Chlorothalonil or mancozeb protectants every 5-7 days during blight weather", "Mandipropamid, cymoxanil or fluopicolide for active outbreaks"]
+    },
+    "prevention": "Grow resistant varieties (Mountain Magic, Defiant). Destroy volunteer potatoes and tomatoes."
+  },
+  {
+    "id": "Tomato___Early_blight",
+    "crop": "Tomato",
+    "name": "Tomato early blight",
+    "pathogen": "Alternaria solani (fungus)",
+    "symptoms": "Brown spots with concentric 'target' rings on older, lower leaves, surrounded by yellowing. Leaves drop from the bottom up.",
+    "spread": "Survives in soil and plant debris; splashed up by rain and irrigation in warm, humid weather.",
+    "conditions": {"temp_min": 24, "temp_max": 30, "humidity_min": 80, "rain_mm": 1.0},
+    "season": ["summer", "monsoon"],
+    "treatment": {
+      "cultural": ["Mulch to stop soil splash", "Remove lower leaves touching the soil", "Rotate tomatoes and potatoes out of the bed for 3 years"],
+      "organic": ["Copper sprays", "Bacillus subtilis biofungicide"],
+      "chemical": ["Chlorothalonil, mancozeb or azoxystrobin every 7-10 days"]
+    },
+    "prevention": "Use certified seed and keep plants well fed; stressed plants get it worse."
+  },
+  {
+    "id": "Potato___Late_blight",
+    "crop": "Potato",
+    "name": "Potato late blight",
+    "pathogen": "Phytophthora infestans (oomycete)",
+    "symptoms": "Water-soaked dark patches on leaf tips and edges, white mould underneath in the morning, brown rot in tubers.",
+    "spread": "Wind-blown spores in cool, humid weather; infected seed tubers and cull piles start epidemics.",
+    "conditions": {"temp_min": 10, "temp_max": 24, "humidity_min": 90, "rain_mm": 2.0},
+    "season": ["summer", "monsoon", "winter (tropics)"],
+    "treatment": {
+      "cultural": ["Hill soil over tubers", "Destroy cull piles and volunteer plants", "Kill vines two weeks before harvest"],
+      "organic": ["Copper fungicides as protectant"],
+      "chemical": ["Mancozeb or chlorothalonil protectants", "Cymoxanil, dimethomorph or mandipropamid when blight is reported nearby"]
+    },
+    "prevention": "Plant certified seed and resistant varieties (Sarpo Mira, Kufri Jyoti)."
+  },
+  {
+    "id": "Grape___Downy_mildew",
+    "crop": "Grape",
+    "name": "Grape downy mildew",
+    "pathogen": "Plasmopara viticola (oomycete)",
+    "symptoms": "Yellow 'oil spots' on upper leaf surface with white downy growth underneath; young clusters turn grey and shrivel.",
+    "spread": "Rain splash from soil; needs warm nights and rainfall of 10 mm or more at temperatures above 10 °C.",
+    "conditions": {"temp_min": 13, "temp_max": 28, "humidity_min": 85, "rain_mm": 3.0},
+    "season": ["spring", "summer", "monsoon"],
+    "treatment": {
+      "cultural": ["Train and leaf-pull to open the canopy", "Remove infected shoots"],
+      "organic": ["Copper (Bordeaux mixture) before rain"],
+      "chemical": ["Mancozeb or captan protectants", "Metalaxyl, mandipropamid or fosetyl-Al during active outbreaks"]
+    },
+    "prevention": "Start sprays when shoots reach 25 cm and rain is forecast."
+  },
+  {
+    "id": "Grape___Black_rot",
+    "crop": "Grape",
+    "name": "Grape black rot",
+    "pathogen": "Guignardia bidwellii (fungus)",
+    "symptoms": "Small tan leaf spots with dark borders and black dots; berries shrivel into hard black mummies.",
+    "spread": "Spores from mummies released during spring rains in warm weather.",
+    "conditions": {"temp_min": 16, "temp_max": 32, "humidity_min": 80, "rain_mm": 2.0},
+    "season": ["spring", "summer"],
+    "treatment": {
+      "cultural": ["Remove all mummies from vines and ground during dormancy", "Keep canopy open"],
+      "organic": ["Copper or sulfur from bud break"],
+      "chemical": ["Mancozeb, myclobutanil or tebuconazole from bud break to 4 weeks after bloom"]
+    },
+    "prevention": "Sanitation is the main control; protect clusters until berries reach 5% sugar."
+  },
+  {
+    "id": "Corn___Northern_leaf_blight",
+    "crop": "Corn",
+    "name": "Northern corn leaf blight",
+    "pathogen": "Exserohilum turcicum (fungus)",
+    "symptoms": "Long, cigar-shaped grey-green to tan lesions 3-15 cm long on leaves, starting on lower leaves.",
+    "spread": "Survives on corn residue; spreads in moderate temperatures with long dew periods.",
+    "conditions": {"temp_min": 18, "temp_max": 27, "humidity_min": 85, "rain_mm": 1.0},
+    "season": ["summer", "monsoon"],
+    "treatment": {
+      "cultural": ["Rotate away from corn for one season", "Till residue where erosion allows"],
+      "organic": ["Bacillus-based biofungicides as preventive"],
+      "chemical": ["Azoxystrobin, pyraclostrobin or propiconazole at first lesions before tasselling"]
+    },
+    "prevention": "Plant hybrids with Ht resistance genes."
+  },
+  {
+    "id": "Corn___Common_rust",
+    "crop": "Corn",
+    "name": "Common corn rust",
+    "pathogen": "Puccinia sorghi (fungus)",
+    "symptoms": "Small, raised, cinnamon-brown pustules scattered on both leaf surfaces.",
+    "spread": "Wind-blown spores travel long distances; favoured by cool, humid weather with heavy dew.",
+    "conditions": {"temp_min": 16, "temp_max": 25, "humidity_min": 95, "rain_mm": 0.5},
+    "season": ["summer", "monsoon"],
+    "treatment": {
+      "cultural": ["Plant early to avoid peak spore periods"],
+      "organic": ["Sulfur dust in small plots"],
+      "chemical": ["Strobilurin or triazole fungicides if pustules reach the ear leaf before silking"]
+    },
+    "prevention": "Use resistant hybrids; most field corn tolerates moderate rust."
+  },
+  {
+    "id": "Wheat___Leaf_rust",
+    "crop": "Wheat",
+    "name": "Wheat leaf (brown) rust",
+    "pathogen": "Puccinia triticina (fungus)",
+    "symptoms": "Small, round, orange-brown pustules mainly on upper leaf surfaces that rub off like powder.",
+    "spread": "Airborne spores carried hundreds of km; needs a few hours of leaf wetness.",
+    "conditions": {"temp_min": 15, "temp_max": 25, "humidity_min": 85, "rain_mm": 0.5},
+    "season": ["spring", "winter (subtropics)"],
+    "treatment": {
+      "cultural": ["Destroy volunteer wheat that bridges seasons", "Avoid very early sowing"],
+      "organic": ["Limited options; resistant varieties are the main tool"],
+      "chemical": ["Propiconazole, tebuconazole or azoxystrobin at flag-leaf stage when pustules appear"]
+    },
+    "prevention": "Sow rust-resistant varieties recommended for your region."
+  },
+  {
+    "id": "Rice___Blast",
+    "crop": "Rice",
+    "name": "Rice blast",
+    "pathogen": "Magnaporthe oryzae (fungus)",
+    "symptoms": "Diamond-shaped lesions with grey centres and brown borders on leaves; neck rot makes panicles break and stay empty.",
+    "spread": "Airborne spores; worst with long dew periods, cloudy weather, and excess nitrogen.",
+    "conditions": {"temp_min": 20, "temp_max": 30, "humidity_min": 90, "rain_mm": 1.0},
+    "season": ["monsoon", "kharif"],
+    "treatment": {
+      "cultural": ["Split nitrogen doses, avoid heavy top-dressing", "Keep fields flooded; drought stress increases blast"],
+      "organic": ["Pseudomonas fluorescens seed treatment and sprays", "Silicon amendments strengthen leaves"],
+      "chemical": ["Tricyclazole or isoprothiolane at boot leaf and heading", "Azoxystrobin + tebuconazole mixtures"]
+    },
+    "prevention": "Use blast-resistant varieties and treat seed before sowing."
+  },
+  {
+    "id": "Cucurbit___Powdery_mildew",
+    "crop": "Cucurbits",
+    "name": "Cucurbit powdery mildew",
+    "pathogen": "Podosphaera xanthii (fungus)",
+    "symptoms": "White powdery spots on leaves of squash, cucumber and melon that merge until leaves yellow and die.",
+    "spread": "Wind-blown; thrives in warm dry days with humid nights, shade, and crowded plants.",
+    "conditions": {"temp_min": 20, "temp_max": 30, "humidity_min": 50, "rain_mm": 0},
+    "season": ["summer"],
+    "treatment": {
+      "cultural": ["Space plants and grow in full sun", "Remove the worst leaves"],
+      "organic": ["Potassium bicarbonate, sulfur, neem oil, or diluted milk (1:9) sprays weekly"],
+      "chemical": ["Myclobutanil, trifloxystrobin or chlorothalonil; rotate groups"]
+    },
+    "prevention": "Grow mildew-resistant varieties."
+  },
+  {
+    "id": "Pepper___Bacterial_spot",
+    "crop": "Pepper",
+    "name": "Pepper bacterial spot",
+    "pathogen": "Xanthomonas spp. (bacterium)",
+    "symptoms": "Small, water-soaked spots on leaves that turn brown with yellow halos; leaves drop; raised scabby spots on fruit.",
+    "spread": "Seed-borne; spread by splashing rain, wind-driven rain and handling wet plants.",
+    "conditions": {"temp_min": 24, "temp_max": 30, "humidity_min": 85, "rain_mm": 3.0},
+    "season": ["summer", "monsoon"],
+    "treatment": {
+      "cultural": ["Avoid working among wet plants", "Rotate out of peppers and tomatoes for 2 years"],
+      "organic": ["Fixed copper sprays, ideally mixed with mancozeb where allowed"],
+      "chemical": ["Copper + mancozeb every 7-10 days in wet weather", "Acibenzolar-S-methyl to boost plant defences"]
+    },
+    "prevention": "Use disease-free or hot-water-treated seed and resistant varieties."
+  },
+  {
+    "id": "Citrus___Canker",
+    "crop": "Citrus",
+    "name": "Citrus canker",
+    "pathogen": "Xanthomonas citri (bacterium)",
+    "symptoms": "Raised, corky brown lesions with yellow halos on leaves, twigs and fruit.",
+    "spread": "Wind-driven rain, storms, and leaf miner wounds during warm wet weather.",
+    "conditions": {"temp_min": 20, "temp_max": 35, "humidity_min": 85, "rain_mm": 5.0},
+    "season": ["summer", "monsoon"],
+    "treatment": {
+      "cultural": ["Prune infected twigs in dry weather and burn them", "Plant windbreaks", "Control citrus leaf miner"],
+      "organic": ["Copper sprays on new flush"],
+      "chemical": ["Copper oxychloride with streptocycline where permitted"]
+    },
+    "prevention": "Use certified disease-free nursery stock."
+  }
+]

@@ -1,134 +1,148 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Plant Disease Detection</title>
-    <style>
-        body {
-            font-family: 'Comic Sans MS', cursive;
-            background: #e0f7fa;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-        }
-        .upload-form {
-            margin-bottom: 2rem;
-            padding: 2rem;
-            border: 2px dashed #4CAF50;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .result-section {
-            background: #f8f9fa;
-            padding: 2rem;
-            border-radius: 10px;
-            margin-top: 2rem;
-        }
-        .result-item {
-            margin-bottom: 1.5rem;
-        }
-        .result-title {
-            color: #2c3e50;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-        .logout-btn {
-            padding: 0.5rem 1rem;
-            background: #dc3545;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-        .upload-btn {
-            padding: 1rem 2rem;
-            background: #4CAF50;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-        li {
-            padding: 0.5rem 0;
-            border-bottom: 1px solid #eee;
-        }
-        li:last-child {
-            border-bottom: none;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h2>🌿 Plant Disease Detective</h2>
-            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+{% extends "base.html" %}
+{% block title %}New diagnosis · Plant Doctor{% endblock %}
+{% block content %}
+<div class="intro">
+  <h1>Diagnose a leaf</h1>
+  <p>Add a photo, then share your location so we can check local weather and nearby disease reports.</p>
+</div>
+
+{% if model_error %}
+  <div class="flash error">The disease model couldn't be loaded, so diagnosis won't work yet. {{ model_error }}</div>
+{% endif %}
+
+<form id="diagnose-form" method="POST" enctype="multipart/form-data">
+  <div class="diagnose-grid">
+    <label class="mount" id="mount">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <input type="file" name="file" id="file" accept=".png,.jpg,.jpeg,.webp" required aria-label="Leaf photo">
+      <div class="placeholder">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 52C12 28 28 12 52 12c0 24-16 40-40 40z"/>
+          <path d="M12 52c10-10 20-20 30-30"/>
+        </svg>
+        <strong>Drop a leaf photo here</strong>
+        <span>or click to choose a file (JPG, PNG or WEBP, up to 10 MB)</span>
+      </div>
+      <img class="preview" id="preview" alt="Selected leaf" hidden>
+    </label>
+
+    <div>
+      <div class="panel">
+        <h2>Your location</h2>
+        <p>Used to forecast which diseases are likely near you this week. It is only used for this diagnosis.</p>
+
+        <div class="loc-actions" id="loc-actions">
+          <button type="button" class="btn ghost" id="locate-btn">
+            <span class="spinner"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span class="label">Use my location</span>
+          </button>
+        </div>
+        <p class="status-line" id="loc-status" role="status"></p>
+
+        <div class="location-result" id="loc-result">
+          <div class="place-name" id="place-name"></div>
+          <div class="muted" id="place-sub"></div>
+          <div class="conditions" id="conditions"></div>
         </div>
 
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-
-        <div class="upload-form">
-            <h3>Upload your plant image!</h3>
-            <form method="POST" enctype="multipart/form-data">
-                <input type="file" name="file" accept=".png,.jpg,.jpeg,.JPG" required>
-                <input type="hidden" name="filepath" id="filepath">
-                <button type="submit" class="upload-btn">Upload and Analyze</button>
-            </form>
-        </div>
-
-        {% if result %}
-        <div class="result-section">
-            <div class="result-item">
-                <div class="result-title">🔍 Detected Disease:</div>
-                <div>{{ result.disease_class }}</div>
-            </div>
-
-            <div class="result-item">
-                <div class="result-title">⚠️ Precautions:</div>
-                <ul>
-                    {% for precaution in result.info.precautions %}
-                        <li>{{ precaution }}</li>
-                    {% endfor %}
-                </ul>
-            </div>
-
-            <div class="result-item">
-                <div class="result-title">💊 Recommended Medicines:</div>
-                <ul>
-                    {% for medicine in result.info.medicines %}
-                        <li>{{ medicine }}</li>
-                    {% endfor %}
-                </ul>
-            </div>
-        </div>
-        {% endif %}
+        <input type="hidden" name="lat" id="lat">
+        <input type="hidden" name="lon" id="lon">
+      </div>
     </div>
+  </div>
 
-    <script>
-        document.querySelector('input[type="file"]').addEventListener('change', function(e) {
-            document.getElementById('filepath').value = this.value;
-        });
-    </script>
-</body>
-</html>
+  <div class="submit-row">
+    <button class="btn wide" type="submit" id="submit-btn">
+      <span class="spinner"></span>
+      <span class="label">Diagnose leaf</span>
+    </button>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const mount = document.getElementById('mount');
+  const fileInput = document.getElementById('file');
+  const preview = document.getElementById('preview');
+
+  function showPreview(file) {
+    if (!file) return;
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false;
+    mount.classList.add('has-image');
+  }
+  fileInput.addEventListener('change', () => showPreview(fileInput.files[0]));
+  ['dragenter', 'dragover'].forEach(e => mount.addEventListener(e, () => mount.classList.add('drag')));
+  ['dragleave', 'drop'].forEach(e => mount.addEventListener(e, () => mount.classList.remove('drag')));
+
+  // ---- location ----
+  const btn = document.getElementById('locate-btn');
+  const status = document.getElementById('loc-status');
+  const result = document.getElementById('loc-result');
+
+  function setStatus(msg, isError) {
+    status.textContent = msg;
+    status.classList.toggle('error', !!isError);
+  }
+
+  btn.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      setStatus("This browser can't share location. You can still diagnose without it.", true);
+      return;
+    }
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btn.querySelector('.label').textContent = 'Finding you…';
+    setStatus('');
+
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      const lat = pos.coords.latitude.toFixed(4);
+      const lon = pos.coords.longitude.toFixed(4);
+      document.getElementById('lat').value = lat;
+      document.getElementById('lon').value = lon;
+      try {
+        const res = await fetch(`{{ url_for('api_location') }}?lat=${lat}&lon=${lon}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Lookup failed');
+        document.getElementById('place-name').textContent =
+          data.place || data.region || `${lat}, ${lon}`;
+        document.getElementById('place-sub').textContent =
+          [data.region, data.country].filter(Boolean).filter(x => x !== data.place).join(', ');
+        const c = data.current;
+        document.getElementById('conditions').innerHTML = c ? `
+          <div><b>${Math.round(c.temp)}°C</b><span>Temperature</span></div>
+          <div><b>${Math.round(c.humidity)}%</b><span>Humidity</span></div>
+          <div><b>${(c.rain_mm || 0).toFixed(1)} mm</b><span>Rain now</span></div>` : '';
+        result.classList.add('show');
+        setStatus('');
+      } catch (err) {
+        setStatus("Location saved, but we couldn't reach the weather service. The forecast will be retried when you diagnose.", true);
+      }
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      btn.querySelector('.label').textContent = 'Update location';
+    }, (err) => {
+      const msg = err.code === 1
+        ? 'Location access was blocked. Allow it in your browser settings, or diagnose without it.'
+        : "Couldn't get your location. Try again, or diagnose without it.";
+      setStatus(msg, true);
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      btn.querySelector('.label').textContent = 'Use my location';
+    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+  });
+
+  // ---- submit ----
+  document.getElementById('diagnose-form').addEventListener('submit', () => {
+    const s = document.getElementById('submit-btn');
+    s.classList.add('loading');
+    s.disabled = true;
+    s.querySelector('.label').textContent = 'Analysing leaf and local conditions…';
+  });
+})();
+</script>
+{% endblock %}

@@ -1,75 +1,32 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Register - Plant Doctor</title>
-    <style>
-        /* Include styles from login.html and add: */
-        .register-container {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            max-width: 400px;
-            margin: 2rem auto;
-        }
-        
-        .form-group {
-            margin-bottom: 1rem;
-        }
-        
-        input {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            margin-top: 0.5rem;
-        }
-        
-        button {
-            width: 100%;
-            padding: 1rem;
-            background: #4CAF50;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        
-        .login-link {
-            text-align: center;
-            margin-top: 1rem;
-        }
-    </style>
-</head>
-<body>
-    <div class="register-container">
-        <h2>Create Account</h2>
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="flash-message">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        <form method="POST">
-            <div class="form-group">
-                <label>Username:</label>
-                <input type="text" name="username" required>
-            </div>
-            <div class="form-group">
-                <label>Email:</label>
-                <input type="email" name="email" required>
-            </div>
-            <div class="form-group">
-                <label>Password:</label>
-                <input type="password" name="password" required>
-            </div>
-            <button type="submit">Register</button>
-        </form>
-        <div class="login-link">
-            Already have an account? <a href="{{ url_for('login') }}">Login</a>
-        </div>
+{% extends "base.html" %}
+{% block title %}Create account · Plant Doctor{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-side">
+    <h1>Catch disease before it spreads.</h1>
+    <p>Your account keeps your diagnoses in one place. It takes under a minute.</p>
+    <svg viewBox="0 0 200 120" aria-hidden="true">
+      <path d="M20 110C20 55 60 15 180 10c0 60-50 100-160 100z" fill="#2e6b3b"/>
+      <path d="M20 110C70 70 110 45 160 25" stroke="#d5e6d3" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="140" cy="40" r="7" fill="#d4a72c"/>
+    </svg>
+  </div>
+  <form class="auth-form" method="POST">
+    <h2>Create an account</h2>
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
     </div>
-</body>
-</html>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" autocomplete="new-password" minlength="6" required>
+    </div>
+    <button class="btn wide" type="submit">Create account</button>
+    <p class="alt">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </form>
+</div>
+{% endblock %}
